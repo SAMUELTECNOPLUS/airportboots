@@ -1,0 +1,259 @@
+:root {
+  /* Colores Primarios - Azul Corporativo */
+  --color-primary: #0F4C81;        /* Azul profundo profesional */
+  --color-primary-light: #1E88E5;  /* Azul brillante */
+  --color-primary-dark: #002B5C;   /* Azul marino oscuro */
+  
+  /* Colores Secundarios - Grises Sofisticados */
+  --color-secondary: #2C3E50;      /* Gris azulado oscuro */
+  --color-secondary-light: #546E7A; /* Gris medio */
+  --color-secondary-lighter: #78909C; /* Gris claro */
+  
+  /* Acentos - Naranja/Dorado Profesional */
+  --color-accent: #FF6F00;         /* Naranja corporativo */
+  --color-accent-light: #FFA726;   /* Naranja suave */
+  --color-accent-gold: #D4AF37;    /* Dorado elegante */
+  
+  /* Neutros */
+  --color-white: #FFFFFF;
+  --color-light-bg: #F5F7FA;       /* Fondo claro */
+  --color-border: #E0E6ED;         /* Bordes sutiles */
+  --color-dark: #1A1A1A;           /* Negro profesional */
+  
+  /* Estados */
+  --color-success: #2E7D32;        /* Verde éxito */
+  --color-warning: #F57C00;        /* Naranja advertencia */
+  --color-error: #C62828;          /* Rojo error */
+  --color-info: #0277BD;           /* Azul información */
+}
+
+/* ============================================
+   APLICACIÓN DE LA PALETA
+   ============================================ */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  color: var(--color-dark);
+  background-color: var(--color-white);
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  color: var(--color-white) !important;
+  font-weight: bold;
+  font-size: 1.5rem !important;
+  transition: transform 0.3s;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  color: var(--color-accent-light) !important;
+}
+
+.nav-link {
+  color: var(--color-white) !important;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--color-accent-light) !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: all 0.3s;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* Carousel */
+.carousel-item {
+  height: 70vh;
+  min-height: 400px;
+}
+
+.carousel-item img {
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.carousel-caption {
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+  background: rgba(15, 76, 129, 0.3);
+}
+
+.carousel-caption h5 {
+  color: var(--color-white);
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.carousel-caption p {
+  font-size: 1.2rem;
+  color: var(--color-white);
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s;
+  height: 100%;
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(15, 76, 129, 0.2);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+.card-title {
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.card-text {
+  color: var(--color-secondary-light);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  transition: all 0.3s;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(255, 111, 0, 0.4);
+}
+
+/* Services Section */
+.services-section {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-light-bg) 100%);
+  padding: 60px 0;
+}
+
+.services-section h2 {
+  color: var(--color-primary);
+  font-weight: bold;
+  margin-bottom: 50px;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.services-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+  border-radius: 2px;
+}
+
+/* Contact Section */
+.contact-section {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+  padding: 80px 0;
+}
+
+.contact-form-container {
+  background: var(--color-white);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form-container h4 {
+  color: var(--color-primary);
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.form-label {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.form-control {
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px;
+  transition: all 0.3s;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 76, 129, 0.25);
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  padding: 40px 0;
+}
+
+.footer h5 {
+  color: var(--color-accent-light);
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer p {
+  color: #E0E6ED;
+}
+
+.footer .btn-primary {
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-weight: bold;
+}
+
+.footer .btn-primary:hover {
+  background: var(--color-accent-light);
+  transform: scale(1.05);
+}
